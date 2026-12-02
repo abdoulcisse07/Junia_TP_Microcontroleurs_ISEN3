@@ -1,6 +1,6 @@
 PROCESSOR 18F25K40
 #include <xc.inc>
-
+;le port denla led LD0 est le port C0
 ; Configuration ================================================================
 config FEXTOSC = OFF           ; Pas de source d'horloge externe
 config RSTOSC = HFINTOSC_64MHZ ; Horloge interne de 64 MHz
@@ -24,11 +24,14 @@ goto Low_ISR
 org 0x100   
 
 init:
-    ; Initialisation    
+    ; Initialisation
+    bcf TRISC,0 ;portC0 en sortie
+    
     goto loop
 
 loop:
     ; Boucle infinie
+    bsf LATC,0 ;allumer la led LD0
     goto loop
 
 ; Routines d'interruption ======================================================    
