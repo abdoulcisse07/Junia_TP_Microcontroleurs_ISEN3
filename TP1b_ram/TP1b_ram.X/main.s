@@ -38,7 +38,7 @@ init:
 loop:
     ; Boucle infinie
     incf    cptL, f         ; cptL = cptL + 1 
-    btfsc STATUS, 2
+    btfsc STATUS, 2         ;test du bit Z()
     incf   cptH, f         ; cptL vient de revenir à 0 : cptH = cptH + 1
     movf   cptH, w
     banksel LATC
